@@ -1,0 +1,14 @@
+.git
+.gitignore
+.env
+.venv
+venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+logs/*.log
+*.log
+credentials.json
+token.json
+.system_generated

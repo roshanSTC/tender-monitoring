@@ -1,0 +1,17 @@
+steps:
+  # Build the container image using the Dockerfile
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', '$_IMAGE_NAME', '.']
+
+  # Push the container image to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', '$_IMAGE_NAME']
+
+images:
+  - '$_IMAGE_NAME'
+
+substitutions:
+  _IMAGE_NAME: 'asia-south1-docker.pkg.dev/$PROJECT_ID/tender-monitoring-repo/tender-monitor:latest'
+
+options:
+  logging: CLOUD_LOGGING_ONLY
