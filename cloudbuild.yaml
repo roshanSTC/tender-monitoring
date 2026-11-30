@@ -22,7 +22,7 @@ images:
   - '$_IMAGE_NAME'
 
 substitutions:
-  _IMAGE_NAME: 'asia-south1-docker.pkg.dev/$PROJECT_ID/tender-monitoring-repo/tender-monitor:latest'
+  _IMAGE_NAME: 'asia-south1-docker.pkg.dev/dmatrix-dev/tender-monitoring-repo/tender-monitor:latest'
   _JOB_NAME: 'tender-monitor-job'
   _REGION: 'asia-south1'
 
