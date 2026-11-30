@@ -163,9 +163,10 @@ def parse_gepnic(site: Dict) -> List[Dict]:
         soup = BeautifulSoup(resp.text, "html.parser")
         org_table = soup.find("table", {"id": "table"})
         if not org_table:
-            logger.error(f"Could not find organizations table on {org_list_url}")
-            print(f"[ERROR] Could not find organizations table on {site_name}")
-            return []
+            msg = f"Could not find organizations table on {site_name} ({org_list_url})"
+            logger.error(msg)
+            print(f"[ERROR] {msg}")
+            raise RuntimeError(msg)
 
         # Step 2: Collect all organizations with active tenders (> 0)
         org_tasks = []
@@ -213,6 +214,7 @@ def parse_gepnic(site: Dict) -> List[Dict]:
     except Exception as e:
         logger.exception(f"GePNIC scraping failed for {site_name}: {e}")
         print(f"[ERROR] GePNIC scraper failed for {site_name}: {e}")
+        raise
 
     print(f"[GePNIC Scraper] {site_name} completed. Total unique tenders extracted: {len(all_tenders)}")
     logger.info(f"{site_name} completed: {len(all_tenders)} tenders extracted")

@@ -156,7 +156,9 @@ def parse_gem(
 
             # Navigate to GeM all-bids page
             logger.info(f"Navigating to {GEM_URL}")
-            page.goto(GEM_URL, wait_until="domcontentloaded", timeout=45000)
+            response = page.goto(GEM_URL, wait_until="domcontentloaded", timeout=45000)
+            if response and response.status >= 400:
+                raise RuntimeError(f"GeM portal returned HTTP {response.status}")
 
             # Wait for search input & jQuery to be ready
             page.wait_for_selector("#searchBid", timeout=20000)
@@ -306,6 +308,7 @@ def parse_gem(
         except Exception as browser_err:
             logger.exception(f"GeM scraper browser error: {browser_err}")
             print(f"[ERROR] GeM scraper failed: {browser_err}")
+            raise
 
     print(f"[GeM Scraper] Completed. Total unique bids extracted (100% of pages): {len(tenders)}")
     logger.info(f"GeM Scraper completed. Total bids: {len(tenders)}")

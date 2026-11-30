@@ -34,6 +34,7 @@ def main():
         # ---------------------------------------------------
 
         all_tenders = []
+        failed_portals = []
 
         print("\nScraping Websites...\n")
 
@@ -62,6 +63,13 @@ def main():
                 print(f"Failed : {site['name']}")
                 print(f"Error Type : {type(e).__name__}")
                 print(f"Error      : {e}")
+
+                failed_portals.append({
+                    "name": site.get("name", "Unknown Portal"),
+                    "url": site.get("url", ""),
+                    "error_type": type(e).__name__,
+                    "error": str(e),
+                })
 
         print("\n---------------------------------------")
         print(f"Total Scraped : {len(all_tenders)}")
@@ -165,6 +173,12 @@ def main():
             mailer.send_health_report(summary)
 
             print("Daily health report sent successfully.")
+
+        if failed_portals:
+
+            mailer.send_portal_issues_email(failed_portals)
+
+            print(f"Portal issues alert sent for {len(failed_portals)} portal(s).")
 
         logger.info("Application Finished Successfully")
 
