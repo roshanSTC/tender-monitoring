@@ -170,9 +170,7 @@ def main():
 
         else:
 
-            mailer.send_health_report(summary)
-
-            print("Daily health report sent successfully.")
+            print("No keyword-matched tenders or corrigenda found. Skipping email.")
 
         if failed_portals:
 
