@@ -1,5 +1,5 @@
 # Use Microsoft's official Playwright Python image with Chromium pre-installed
-FROM mcr.microsoft.com/playwright/python:v1.44.0-jammy
+FROM mcr.microsoft.com/playwright/python:v1.65.2-jammy
 
 # Set working directory
 WORKDIR /app
