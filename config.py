@@ -183,6 +183,7 @@ KEYWORDS = [
     "Printed antennas",
     "RFID inlays",
     "Structural health monitoring films",
+    "FLUORESCENTS PIGMENTS",
 ]
 
 # -------------------------

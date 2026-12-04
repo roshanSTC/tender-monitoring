@@ -98,6 +98,7 @@ DEFAULT_GEM_QUERIES = [
     "Printed antennas",
     "RFID inlays",
     "Structural health monitoring films",
+    "FLUORESCENTS PIGMENTS",
 ]
 
 GEM_URL = "https://bidplus.gem.gov.in/all-bids"
